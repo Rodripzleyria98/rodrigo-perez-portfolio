@@ -1,0 +1,11 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", "Cascadia Code", monospace;
+  --color-portfolio-cyan: #70e0d4;
+  --color-portfolio-emerald: #71d7a0;
+  --color-portfolio-violet: #b59af5;
+}
+
+:root{color-scheme:dark;--sans:Inter,"Segoe UI",sans-serif;--mono:"JetBrains Mono","Cascadia Code",Consolas,monospace;font-family:var(--sans);background:#090d12;color:#edf2f5;font-synthesis:none;text-rendering:optimizeLegibility;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;scroll-behavior:smooth;scroll-padding-top:76px}*{box-sizing:border-box}body{margin:0;min-width:320px;min-height:100vh;background:#090d12}::selection{background:#70e0d455;color:#fff}[hidden]{display:none!important}
