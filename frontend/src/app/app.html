@@ -39,6 +39,7 @@
       </div>
     </div>
 
+    <app-particle-stage>
     <div class="terminal">
       <div class="terminal-bar">
         <div class="dots"><i></i><i></i><i></i></div>
@@ -57,6 +58,7 @@
       </div>
       <div class="terminal-foot"><span><i></i> SYSTEM OPERATIONAL</span><span>RODRIGO PEREZ · CORDOBA</span></div>
     </div>
+    </app-particle-stage>
   </section>
 
   <section class="stack-section section shell" id="stack">
@@ -77,22 +79,34 @@
         <div><p class="eyebrow">02 / PROYECTOS</p><h2>Trabajo creado para <span>resolver.</span></h2></div>
         <p class="section-note">Soluciones pensadas para los procesos<br>reales de cada negocio.</p>
       </div>
-      <div class="project-grid">
+      <div class="project-picker">
         @for (project of projects(); track project.id; let i = $index) {
-          <article class="project-card">
-            <div class="project-visual">
-              <div class="window-bar"><span></span><span></span><span></span><small>PROYECTO_0{{ i + 1 }}</small></div>
-              <img [src]="project.imageUrl" [alt]="'Captura de ' + project.title" width="1280" height="800" loading="lazy">
+          <button class="project-card" type="button" [class.active]="project.id === selected().id" [attr.aria-pressed]="project.id === selected().id" (click)="select(project, preview)">
+            <span class="project-number">0{{ i + 1 }}</span>
+            <span class="project-summary">
+              <strong>{{ project.title }}</strong>
+              <span class="project-description">{{ project.description }}</span>
+              <span class="project-tags">@for (tech of project.techStack; track tech) {<span>{{ tech }}</span>}</span>
+            </span>
+          </button>
+        }
+      </div>
+
+      <div class="browser" #preview>
+        <div class="browser-bar">
+          <div class="dots"><i></i><i></i><i></i></div>
+          <span class="browser-url">{{ selected().demoUrl }}</span>
+          <a [href]="selected().demoUrl" target="_blank" rel="noreferrer">Abrir en pestaña ↗</a>
+        </div>
+        @for (project of [selected()]; track project.id) {
+          <div class="browser-view">
+            <div class="browser-loading">
+              <img [src]="project.imageUrl" alt="" width="1280" height="800" loading="lazy">
+              <span>Cargando {{ project.title }}…</span>
             </div>
-            <div class="project-info">
-              <div class="project-title-row"><h3>{{ project.title }}</h3><span class="project-number">0{{ i + 1 }}</span></div>
-              <p>{{ project.description }}</p>
-              <div class="project-tags">@for (tech of project.techStack; track tech) {<span>{{ tech }}</span>}</div>
-              <div class="project-links">
-                <a [href]="project.demoUrl" target="_blank" rel="noreferrer">Ver aplicación ↗</a>
-              </div>
-            </div>
-          </article>
+            <iframe [src]="previewUrl()" [title]="'Vista en vivo de ' + project.title" loading="lazy"
+              sandbox="allow-scripts allow-same-origin allow-forms allow-popups allow-popups-to-escape-sandbox"></iframe>
+          </div>
         }
       </div>
     </div>
