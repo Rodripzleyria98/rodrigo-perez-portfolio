@@ -5,8 +5,8 @@ export interface Project {
   title: string;
   description: string;
   techStack: string[];
+  imageUrl: string;
   demoUrl: string;
-  repoUrl: string;
 }
 
 @Injectable({ providedIn: 'root' })
@@ -14,27 +14,35 @@ export class PortfolioService {
   private readonly projects: Project[] = [
     {
       id: 1,
-      title: 'Sistema de gestión',
-      description: 'Aplicación pensada para administrar clientes, ventas, stock o tareas internas con paneles claros y datos centralizados.',
-      techStack: ['Angular', '.NET', 'SQL'],
-      demoUrl: 'https://wa.me/5493517351204',
-      repoUrl: 'https://wa.me/5493517351204'
+      title: 'OnlyMall',
+      description: 'Marketplace de comercios locales: cada negocio publica su catálogo y recibe pedidos por WhatsApp.',
+      techStack: ['Angular', '.NET', 'PostgreSQL'],
+      imageUrl: 'projects/onlymall.png',
+      demoUrl: 'https://onlymall-omega.vercel.app/'
     },
     {
       id: 2,
-      title: 'Sitio web profesional',
-      description: 'Presencia digital moderna, rápida y adaptable a celulares, preparada para comunicar servicios y captar consultas.',
-      techStack: ['Angular', 'TypeScript', 'Responsive'],
-      demoUrl: 'https://wa.me/5493517351204',
-      repoUrl: 'https://wa.me/5493517351204'
+      title: 'AcademiaDigital',
+      description: 'Gestión educativa para el ITSC (Instituto Técnico Superior Córdoba). Proyecto de tesis desarrollado en equipo.',
+      techStack: ['Angular', '.NET', 'SQL Server'],
+      imageUrl: 'projects/academia.png',
+      demoUrl: 'https://itsc.dryvn.org/auth/signin'
     },
     {
       id: 3,
-      title: 'Aplicación a medida',
-      description: 'Herramienta personalizada creada alrededor de un proceso real, con mejoras funcionales y soporte continuo.',
-      techStack: ['Frontend', 'API', 'Base de datos'],
-      demoUrl: 'https://wa.me/5493517351204',
-      repoUrl: 'https://wa.me/5493517351204'
+      title: 'PuntoRPM',
+      description: 'Gestión para casas de repuestos: punto de venta, stock, caja, clientes y cobros con Mercado Pago.',
+      techStack: ['Angular', '.NET', 'PostgreSQL'],
+      imageUrl: 'projects/puntorpm.png',
+      demoUrl: 'https://punto-rpm-eight.vercel.app/login'
+    },
+    {
+      id: 4,
+      title: 'Olympus Gym',
+      description: 'Portal para un gimnasio: socios, membresías con pago online, rutinas y foro de la comunidad.',
+      techStack: ['Angular', '.NET', 'PostgreSQL'],
+      imageUrl: 'projects/olympus.png',
+      demoUrl: 'https://olympus-gym-blue.vercel.app/login'
     }
   ];
 

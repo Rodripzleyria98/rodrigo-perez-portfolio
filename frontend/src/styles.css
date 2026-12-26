@@ -8,4 +8,15 @@
   --color-portfolio-violet: #b59af5;
 }
 
-:root{color-scheme:dark;--sans:Inter,"Segoe UI",sans-serif;--mono:"JetBrains Mono","Cascadia Code",Consolas,monospace;font-family:var(--sans);background:#090d12;color:#edf2f5;font-synthesis:none;text-rendering:optimizeLegibility;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;scroll-behavior:smooth;scroll-padding-top:76px}*{box-sizing:border-box}body{margin:0;min-width:320px;min-height:100vh;background:#090d12}::selection{background:#70e0d455;color:#fff}[hidden]{display:none!important}
+:root{color-scheme:dark;--sans:Inter,"Segoe UI",sans-serif;--mono:"JetBrains Mono","Cascadia Code",Consolas,monospace;font-family:var(--sans);background:#090d12;color:#edf2f5;font-synthesis:none;text-rendering:optimizeLegibility;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;scroll-behavior:smooth;scroll-padding-top:76px}*{box-sizing:border-box}body{margin:0;min-width:320px;min-height:100vh}::selection{background:#70e0d455;color:#fff}[hidden]{display:none!important}
+
+/* Fondo animado: grilla que se desplaza y luces suaves detrás del contenido */
+.bg-motion{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none}
+.bg-motion::before{content:"";position:absolute;inset:-48px 0 0 -48px;background-image:linear-gradient(#70e0d40d 1px,transparent 1px),linear-gradient(90deg,#70e0d40d 1px,transparent 1px);background-size:48px 48px;mask-image:radial-gradient(ellipse at 50% 30%,#000 20%,transparent 80%);animation:grid-drift 8s linear infinite}
+.bg-motion span{position:absolute;width:60vmax;height:60vmax;border-radius:50%;will-change:transform;animation:float 22s ease-in-out infinite alternate}
+.bg-motion span:nth-child(1){top:-25vmax;left:-15vmax;background:radial-gradient(circle,#70e0d42e,transparent 65%)}
+.bg-motion span:nth-child(2){top:10vh;right:-25vmax;background:radial-gradient(circle,#b59af529,transparent 65%);animation-duration:28s;animation-delay:-9s}
+.bg-motion span:nth-child(3){bottom:-30vmax;left:20vw;background:radial-gradient(circle,#71d7a024,transparent 65%);animation-duration:34s;animation-delay:-17s}
+@keyframes grid-drift{to{transform:translate(48px,48px)}}
+@keyframes float{50%{transform:translate(12vw,9vh) scale(1.15)}to{transform:translate(-8vw,16vh) scale(.9)}}
+@media(prefers-reduced-motion:reduce){.bg-motion::before,.bg-motion span{animation:none}}

@@ -1,3 +1,5 @@
+<div class="bg-motion" aria-hidden="true"><span></span><span></span><span></span></div>
+
 <header class="topbar">
   <nav class="nav shell" aria-label="Navegacion principal">
     <a class="brand" href="#inicio"><span class="brand-mark">&lt;/&gt;</span> rodrigo.dev</a>
@@ -78,23 +80,16 @@
       <div class="project-grid">
         @for (project of projects(); track project.id; let i = $index) {
           <article class="project-card">
-            <div class="project-visual" [class.visual-two]="i === 1" [class.visual-three]="i === 2">
+            <div class="project-visual">
               <div class="window-bar"><span></span><span></span><span></span><small>PROYECTO_0{{ i + 1 }}</small></div>
-              <div class="mock-content">
-                <div class="mock-sidebar"><b></b><i></i><i></i><i></i></div>
-                <div class="mock-main"><div class="mock-heading"></div><div class="mock-stats"><i></i><i></i><i></i></div><div class="mock-chart"><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div></div>
-              </div>
-              <span class="visual-label">PROYECTO / 0{{ i + 1 }}</span>
+              <img [src]="project.imageUrl" [alt]="'Captura de ' + project.title" width="1280" height="800" loading="lazy">
             </div>
             <div class="project-info">
               <div class="project-title-row"><h3>{{ project.title }}</h3><span class="project-number">0{{ i + 1 }}</span></div>
               <p>{{ project.description }}</p>
               <div class="project-tags">@for (tech of project.techStack; track tech) {<span>{{ tech }}</span>}</div>
               <div class="project-links">
-                @if (project.repoUrl !== project.demoUrl) {
-                  <a [href]="project.repoUrl" target="_blank" rel="noreferrer">Repositorio ↗</a>
-                }
-                <a [href]="project.demoUrl" target="_blank" rel="noreferrer">{{ project.repoUrl === project.demoUrl ? 'Consultar proyecto ↗' : 'Ver demo ↗' }}</a>
+                <a [href]="project.demoUrl" target="_blank" rel="noreferrer">Ver aplicación ↗</a>
               </div>
             </div>
           </article>
